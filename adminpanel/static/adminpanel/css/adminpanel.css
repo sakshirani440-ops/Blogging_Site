@@ -1,0 +1,328 @@
+/* Admin panel design follows the existing dashboard palette and adds a modern sidebar layout. */
+:root {
+  --admin-bg: #F5F0F8;
+  --admin-card: #ffffff;
+  --admin-border: #D8C8F0;
+  --admin-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --admin-hover: #EDE0F8;
+  --admin-sidebar: #6A3FA8;
+  --admin-sidebar-alt: #4C2C84;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  margin: 0;
+  min-height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--admin-bg);
+  color: #1A0A2E;
+}
+
+.playfair-heading2{
+  font-family: 'Playfair Display', serif;
+
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dashboard-main,
+.dashboard-content,
+.container-fluid,
+.card,
+.card-body,
+.table-responsive,
+.table-responsive table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #6A3FA8 0%, #4C2C84 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: transform 0.3s ease;
+  z-index: 1050;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 1;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #E0D0F8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-link i {
+  font-size: 1.5rem;
+  color: #EF9F27;
+}
+
+.nav-section {
+  margin-top: 1.5rem;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+  margin-bottom: 0.75rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.35rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(224, 208, 248, 0.18);
+  color: #fff;
+}
+
+.nav-link i {
+  min-width: 1.3rem;
+  font-size: 1.15rem;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(224, 208, 248, 0.22);
+}
+
+.nav-logout {
+  color: #EAD7FF;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(216, 200, 240, 0.8);
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.admin-header .page-title {
+  font-size: 1.4rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-header .header-actions {
+  color: #6B529A;
+}
+
+.dashboard-main {
+  margin-left: 260px;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--admin-bg);
+}
+
+.dashboard-content {
+  padding: 1.5rem 1.75rem 2rem;
+}
+
+.stat-card,
+.card {
+  background-color: var(--admin-card);
+  border: 1px solid rgba(216, 200, 240, 0.85);
+  border-radius: 1rem;
+  box-shadow: var(--admin-shadow);
+}
+
+.stat-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 1rem;
+  display: grid;
+  place-items: center;
+  color: #1A0A2E;
+}
+
+.stat-card-primary .stat-icon {
+  background: rgba(155, 114, 207, 0.22);
+}
+
+.stat-card-warning .stat-icon {
+  background: rgba(239, 159, 39, 0.22);
+}
+
+.stat-card-success .stat-icon {
+  background: rgba(106, 63, 168, 0.22);
+}
+
+.stat-card-danger .stat-icon {
+  background: rgba(212, 175, 255, 0.22);
+}
+
+.stat-card-secondary .stat-icon {
+  background: rgba(68, 42, 128, 0.22);
+}
+
+.stat-card-info .stat-icon {
+  background: rgba(154, 129, 255, 0.18);
+}
+
+.stat-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: #1A0A2E;
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1A0A2E;
+}
+
+.quick-link-btn {
+  min-height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 0.9rem;
+  font-weight: 600;
+}
+
+.blog-content {
+  line-height: 1.9;
+  color: #334155;
+}
+
+.avatar-placeholder {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: #475569;
+  font-size: 3rem;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 100%;
+}
+
+.search-form {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-form .form-control {
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  flex: 1 1 0;
+}
+
+.search-form button {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+}
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.3rem;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  z-index: 1040;
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    width: 280px;
+    max-width: 80%;
+    min-width: 240px;
+    transform: translateX(-100%);
+    position: fixed;
+  }
+  .dashboard-main {
+    margin-left: 0;
+  }
+  .sidebar-overlay.show {
+    display: block;
+  }
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}

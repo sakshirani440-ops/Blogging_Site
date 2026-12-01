@@ -1,0 +1,245 @@
+{% extends 'dashboard/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}My Blogs - Blogging Site{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:dashboard_home' %}">Dashboard</a></li>
+<li class="breadcrumb-item active">My Blogs</li>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100 px-0">
+  <!-- Page Header -->
+  <div class="row px-4 py-4 border-bottom">
+    <div class="col-12">
+      <h1 class="page-title playfair-heading1">
+        <i class="bi bi-file-earmark-text"></i>
+        My Blogs
+      </h1>
+      <p class="text-muted">Manage and view your blog posts</p>
+    </div>
+  </div>
+  
+  <!-- Master-Detail Layout Container -->
+  <div class="row g-0 flex-fill">
+    <!-- LEFT PANEL: Blog List (Master) -->
+    <div class="col-12 col-lg-4 border-end master-panel">
+      <div class="master-panel-content">
+        <!-- Search and Filter Bar -->
+        <div class="p-3 border-bottom">
+          <input 
+            type="text" 
+            class="form-control form-control-sm" 
+            id="blogSearch" 
+            placeholder="Search your blogs..."
+          />
+        </div>
+        
+        <!-- Blog List -->
+        <div class="blog-list">
+          {% if blogs %}
+            {% for blog in blogs %}
+              <div class="blog-list-item {% if selected_blog.id == blog.id %}active{% endif %}" data-blog-id="{{ blog.id }}">
+                <div class="blog-list-item-content">
+                  <!-- Blog Thumbnail -->
+                  {% if blog.featured_image %}
+                    <img src="{{ blog.featured_image.url }}" alt="{{ blog.title }}" class="blog-list-thumbnail">
+                  {% else %}
+                    <div class="blog-list-thumbnail placeholder">
+                      <i class="bi bi-image"></i>
+                    </div>
+                  {% endif %}
+                  
+                  <!-- Blog Info -->
+                  <div class="blog-list-info">
+                    <h6 class="blog-list-title">{{ blog.title }}</h6>
+                    <p class="blog-list-date">{{ blog.created_at|date:"M d, Y" }}</p>
+                    
+                    <!-- Status Badge -->
+                    <div class="blog-list-status">
+                      {% include 'dashboard/components/_status_badge.html' with status=blog.get_status_display %}
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="blog-list-stats">
+                      <span class="stat-item">
+                        <i class="bi bi-eye"></i> {{ blog.views }}
+                      </span>
+                      <span class="stat-item">
+                        <i class="bi bi-heart"></i> {{ blog.like_count }}
+                      </span>
+                      <span class="stat-item">
+                        <i class="bi bi-chat"></i> {{ blog.comment_count }}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <!-- Action Buttons -->
+                  <div class="blog-list-actions">
+                    <a href="{% url 'dashboard:edit_blog' blog.id %}" class="btn btn-sm btn-outline-primary" title="Edit blog">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'dashboard:delete_blog' blog.id %}" class="btn btn-sm btn-outline-danger" title="Delete blog">
+                      <i class="bi bi-trash"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <!-- Empty State -->
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <i class="bi bi-inbox"></i>
+              </div>
+              <h5>No blogs yet</h5>
+              <p>Create your first blog to get started!</p>
+              <a href="{% url 'dashboard:create_blog' %}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-circle"></i>
+                Create Blog
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    
+    <!-- RIGHT PANEL: Blog Details (Detail) -->
+    <div class="col-12 col-lg-8 detail-panel">
+      {% if selected_blog %}
+        <div class="detail-panel-content">
+          <!-- Close Button on Mobile -->
+          <button class="btn btn-close detail-close-btn d-lg-none" id="detailCloseBtn" type="button" aria-label="Close details"></button>
+          
+          <!-- Blog Header with Image -->
+          {% if selected_blog.featured_image %}
+            <div class="blog-detail-image">
+              <img src="{{ selected_blog.featured_image.url }}" alt="{{ selected_blog.title }}" class="img-fluid">
+            </div>
+          {% endif %}
+          
+          <!-- Blog Content -->
+          <div class="blog-detail-wrapper">
+            <div class="blog-detail-meta">
+              <h1 class="blog-detail-title">{{ selected_blog.title }}</h1>
+              <div class="blog-detail-meta-info">
+                <span class="meta-item">
+                  <i class="bi bi-calendar"></i>
+                  {{ selected_blog.created_at|date:"F d, Y" }}
+                </span>
+                <span class="meta-item">
+                  <i class="bi bi-person"></i>
+                  {{ selected_blog.author.get_full_name|default:selected_blog.author.username }}
+                </span>
+                <span class="meta-item">
+                  {% include 'dashboard/components/_status_badge.html' with status=selected_blog.get_status_display %}
+                </span>
+              </div>
+              
+              {% if selected_blog.category %}
+                <div class="blog-detail-category">
+                  <span class="badge bg-info">{{ selected_blog.category }}</span>
+                </div>
+              {% endif %}
+            </div>
+            
+            <!-- Blog Tags -->
+            {% if selected_tags %}
+              <div class="blog-detail-tags">
+                {% for tag in selected_tags %}
+                  <span class="badge bg-light-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            
+            <!-- Blog Content -->
+            <div class="blog-detail-content">
+              {{ selected_blog.content|linebreaks }}
+            </div>
+            
+            <!-- Engagement Stats -->
+            <div class="blog-detail-stats">
+              <div class="stat-box">
+                <div class="stat-box-number">{{ selected_blog.views }}</div>
+                <div class="stat-box-label">Views</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-number">{{ selected_blog.like_count }}</div>
+                <div class="stat-box-label">Likes</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-number">{{ selected_blog.comment_count }}</div>
+                <div class="stat-box-label">Comments</div>
+              </div>
+            </div>
+            
+            <!-- Rejection Reason (if rejected) -->
+            {% if selected_blog.status == 'rejected' and selected_blog.rejection_reason %}
+              <div class="alert alert-danger mt-4">
+                <h6 class="alert-heading">
+                  <i class="bi bi-exclamation-circle"></i>
+                  Rejection Reason
+                </h6>
+                <p class="mb-0">{{ selected_blog.rejection_reason }}</p>
+              </div>
+            {% endif %}
+            
+            <!-- Action Buttons -->
+            <div class="blog-detail-actions mt-4">
+              <a href="{% url 'dashboard:edit_blog' selected_blog.id %}" class="btn btn-primary">
+                <i class="bi bi-pencil"></i>
+                Edit Blog
+              </a>
+              <a href="{% url 'dashboard:delete_blog' selected_blog.id %}" class="btn btn-outline-danger">
+                <i class="bi bi-trash"></i>
+                Delete
+              </a>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <!-- No Blog Selected State -->
+        <div class="empty-state-detail">
+          <div class="empty-state-icon">
+            <i class="bi bi-file-earmark-text"></i>
+          </div>
+          <h5>Select a blog to view details</h5>
+          <p>Click on any blog in the list to see its full content and statistics</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Initialize blog list interactions
+document.addEventListener('DOMContentLoaded', function() {
+  const blogListItems = document.querySelectorAll('.blog-list-item');
+  
+  // Add click event to each blog item
+  blogListItems.forEach(item => {
+    item.addEventListener('click', function() {
+      const blogId = this.getAttribute('data-blog-id');
+      const url = `{% url 'dashboard:my_blogs' %}?blog_id=${blogId}`;
+      window.location.href = url;
+    });
+  });
+  
+  // Search functionality (basic filtering)
+  const searchInput = document.getElementById('blogSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      blogListItems.forEach(item => {
+        const title = item.querySelector('.blog-list-title').textContent.toLowerCase();
+        item.style.display = title.includes(query) ? '' : 'none';
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

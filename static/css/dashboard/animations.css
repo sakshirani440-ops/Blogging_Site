@@ -1,0 +1,554 @@
+/* ============================================================
+   DASHBOARD ANIMATIONS & TRANSITIONS
+   ============================================================
+   
+   This file contains all smooth animations and transitions
+   for the dashboard UI to provide a professional feel.
+   
+   Animations include:
+   - Sidebar collapse/expand
+   - Hover effects
+   - Page transitions
+   - Button ripple effects
+   - Loading states
+   - Smooth scrolling
+   
+   ============================================================ */
+
+/* ============================================================
+   1. TRANSITIONS & TIMING
+   ============================================================ */
+
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   2. SIDEBAR ANIMATIONS
+   ============================================================ */
+
+/* Smooth sidebar open/close on mobile */
+.sidebar {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar content fade-in animation */
+.sidebar-content {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Sidebar overlay fade-in animation */
+.sidebar-overlay {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sidebar link hover animation */
+.sidebar-nav .nav-link {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-nav .nav-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #9B72CF;
+  border-radius: 0 4px 4px 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease-out;
+}
+
+.sidebar-nav .nav-link:hover::before {
+  transform: scaleY(1);
+}
+
+/* ============================================================
+   3. CARD & CONTENT ANIMATIONS
+   ============================================================ */
+
+/* Stat cards pop-in animation */
+.stat-card {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-fill-mode: both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.15s; }
+.stat-card:nth-child(3) { animation-delay: 0.2s; }
+.stat-card:nth-child(4) { animation-delay: 0.25s; }
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Smooth hover lift effect on cards */
+.stat-card,
+.engagement-card,
+.status-card,
+.profile-section {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover,
+.engagement-card:hover,
+.status-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   4. BUTTON ANIMATIONS
+   ============================================================ */
+
+/* Smooth button hover and active states */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.btn:not(:disabled):not(.disabled) {
+  cursor: pointer;
+}
+
+/* Button ripple effect on click */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.btn.ripple::after {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  to {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+/* Primary button hover animation */
+.btn-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.4);
+}
+
+.btn-primary:not(:disabled):active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 4px rgba(22, 101, 52, 0.3);
+}
+
+/* Secondary button hover animation */
+.btn-outline-primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.2);
+}
+
+/* Danger button warning effect */
+.btn-danger:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* ============================================================
+   5. FORM ANIMATIONS
+   ============================================================ */
+
+/* Smooth focus animation on inputs */
+.form-control {
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1);
+}
+
+/* Image upload area animation */
+.image-upload-area {
+  transition: all 0.3s ease;
+}
+
+.image-upload-area:hover {
+  transform: scale(1.01);
+}
+
+/* Input label animation on focus (floating label effect) */
+.form-group {
+  position: relative;
+}
+
+/* Smooth error message display */
+.invalid-feedback {
+  animation: slideDown 0.3s ease-out;
+  color: #6A3FA8;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   6. TAB ANIMATIONS
+   ============================================================ */
+
+/* Smooth tab content fade-in */
+.tab-pane {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.tab-pane.active {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab button indicator animation */
+.nav-tabs .nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.nav-tabs .nav-link.active::after,
+.nav-tabs .nav-link:hover::after {
+  width: 100%;
+}
+
+/* ============================================================
+   7. DROPDOWN ANIMATIONS
+   ============================================================ */
+
+/* Smooth dropdown menu appearance */
+.dropdown-menu {
+  animation: slideDown 0.2s ease-out;
+}
+
+.dropdown-menu.show {
+  animation: slideDown 0.2s ease-out;
+}
+
+/* Dropdown item hover effect */
+.dropdown-item {
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  transform: translateX(4px);
+  background-color: var(--dashboard-hover);
+}
+
+/* Collapse animation for sidebar submenu */
+.collapse {
+  transition: height 0.3s ease, visibility 0.3s ease;
+}
+
+.collapsing {
+  height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   8. LIST & GRID ANIMATIONS
+   ============================================================ */
+
+/* Blog list item appear animation */
+.blog-list-item {
+  animation: slideInLeft 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+.blog-list-item:nth-child(1) { animation-delay: 0s; }
+.blog-list-item:nth-child(2) { animation-delay: 0.05s; }
+.blog-list-item:nth-child(3) { animation-delay: 0.1s; }
+.blog-list-item:nth-child(n+4) { animation-delay: 0.15s; }
+
+/* Status card grid animation */
+.status-card {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-fill-mode: both;
+}
+
+.row .status-card {
+  animation-delay: calc(0.1s * var(--index, 0));
+}
+
+/* ============================================================
+   9. HOVER EFFECTS
+   ============================================================ */
+
+/* Smooth text color change on hover */
+a {
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Icon rotation on hover */
+.sidebar-nav .dropdown-toggle i:last-child {
+  transition: transform 0.3s ease;
+}
+
+.sidebar-nav .dropdown-toggle[aria-expanded="true"] i:last-child {
+  transform: rotate(180deg);
+}
+
+/* ============================================================
+   10. LOADING STATES
+   ============================================================ */
+
+/* Skeleton loading animation */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: skeleton-loading 2s infinite;
+}
+
+/* ============================================================
+   11. MODAL & OVERLAY ANIMATIONS
+   ============================================================ */
+
+/* Modal fade-in animation */
+.modal.fade {
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal content slide-in */
+.modal-dialog {
+  animation: slideInDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal backdrop fade */
+.modal-backdrop.fade {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ============================================================
+   12. ALERT ANIMATIONS
+   ============================================================ */
+
+/* Alert slide-in and fade-out */
+.alert {
+  animation: slideInAlert 0.4s ease-out;
+}
+
+.alert.fade.show {
+  animation: slideInAlert 0.4s ease-out;
+}
+
+@keyframes slideInAlert {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   13. PAGE TRANSITION ANIMATIONS
+   ============================================================ */
+
+/* Main content fade-in on page load */
+main {
+  animation: pageLoad 0.4s ease-out;
+}
+
+@keyframes pageLoad {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   14. TEXT & GRADIENT ANIMATIONS
+   ============================================================ */
+
+/* Gradient text animation */
+.gradient-text {
+  background: linear-gradient(45deg, #9B72CF, #6A3FA8);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================================
+   15. SCROLL BEHAVIOR
+   ============================================================ */
+
+/* Smooth scrolling throughout the app */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll animations for elements coming into view */
+.scroll-fade-in {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* ============================================================
+   16. DISABLED STATE ANIMATIONS
+   ============================================================ */
+
+/* Smooth disable effect */
+button:disabled,
+.btn:disabled,
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transition: opacity 0.2s ease;
+}
+
+/* ============================================================
+   17. RESPONSIVE ANIMATION ADJUSTMENTS
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Reduce animation complexity on mobile */
+  .stat-card:nth-child(1) { animation-delay: 0s; }
+  .stat-card:nth-child(2) { animation-delay: 0s; }
+  .stat-card:nth-child(3) { animation-delay: 0s; }
+  .stat-card:nth-child(4) { animation-delay: 0s; }
+
+  /* Faster animations on mobile */
+  .sidebar {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dropdown-menu {
+    animation: slideDown 0.15s ease-out;
+  }
+}

@@ -1,0 +1,183 @@
+<!-- Sidebar Navigation Component -->
+<!-- This sidebar contains main navigation menu for the dashboard -->
+<aside class="sidebar" id="dashboardSidebar">
+  <div class="sidebar-content">
+    <!-- Logo Section -->
+    <div class="sidebar-logo">
+      <a href="{% url 'accounts:home' %}" class="logo-link">
+        <i class="bi bi-pencil-square"></i>
+        <span class="logo-text playfair-heading1">Blogging</span>
+      </a>
+      
+      <!-- Sidebar Toggle Button for Mobile -->
+      <button class="btn btn-link sidebar-toggle-mobile d-lg-none" id="sidebarToggleMobile" type="button">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </div>
+    
+    <!-- Main Navigation Menu -->
+    <nav class="sidebar-nav">
+      <ul class="nav flex-column">
+        <!-- Dashboard Link -->
+        <li class="nav-item">
+          <a 
+            class="nav-link {% if request.resolver_match.url_name == 'dashboard_home' %}active{% endif %}" 
+            href="{% url 'dashboard:dashboard_home' %}"
+            title="Go to Dashboard"
+          >
+            <i class="bi bi-speedometer2"></i>
+            <span class="nav-text">Dashboard</span>
+          </a>
+        </li>
+        
+        <!-- My Blogs with Dropdown -->
+        <li class="nav-item dropdown-container">
+          <a 
+            class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'my_blogs' or request.resolver_match.url_name == 'create_blog' or request.resolver_match.url_name == 'edit_blog' %}active{% endif %}" 
+            href="#myBlogsMenu" 
+            data-bs-toggle="collapse"
+            role="button"
+            aria-expanded="{% if request.resolver_match.url_name == 'my_blogs' or request.resolver_match.url_name == 'create_blog' or request.resolver_match.url_name == 'edit_blog' %}true{% else %}false{% endif %}"
+            aria-controls="myBlogsMenu"
+            title="Manage your blogs"
+          >
+            <i class="bi bi-file-earmark-text"></i>
+            <span class="nav-text">My Blogs</span>
+            <i class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          
+          <!-- Dropdown Menu Items -->
+          <div class="collapse {% if request.resolver_match.url_name == 'my_blogs' or request.resolver_match.url_name == 'create_blog' or request.resolver_match.url_name == 'edit_blog' %}show{% endif %}" id="myBlogsMenu">
+            <ul class="nav flex-column nav-submenu">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'dashboard:my_blogs' %}" title="View all your blogs">
+                  <i class="bi bi-eye"></i>
+                  <span class="nav-text">View Blogs</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'dashboard:create_blog' %}" title="Create a new blog">
+                  <i class="bi bi-plus-circle"></i>
+                  <span class="nav-text">Create Blog</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        
+        <!-- Blog Status Link -->
+        <li class="nav-item">
+          <a 
+            class="nav-link {% if request.resolver_match.url_name == 'blog_status' %}active{% endif %}" 
+            href="{% url 'dashboard:blog_status' %}"
+            title="View blog approval status"
+          >
+            <i class="bi bi-check-circle"></i>
+            <span class="nav-text">Blog Status</span>
+          </a>
+        </li>
+        
+        <!-- Comments Link -->
+        <li class="nav-item">
+          <a 
+            class="nav-link {% if request.resolver_match.url_name == 'blog_comments' %}active{% endif %}" 
+            href="{% url 'dashboard:blog_comments' %}"
+            title="View comments on your posts"
+          >
+            <i class="bi bi-chat"></i>
+            <span class="nav-text">Comments</span>
+          </a>
+        </li>
+        
+        <!-- Profile Link -->
+        <li class="nav-item">
+          <a 
+            class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" 
+            href="{% url 'dashboard:profile' %}"
+            title="View and edit your profile"
+          >
+            <i class="bi bi-person-circle"></i>
+            <span class="nav-text">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Spacer to push logout to bottom -->
+    <div class="sidebar-spacer"></div>
+    
+    <!-- Logout Link at Bottom -->
+    <div class="sidebar-bottom">
+      <form id="logoutForm" method="POST" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="button" class="nav-link nav-logout border-0 bg-transparent w-100 text-start" title="Logout" data-bs-toggle="modal" data-bs-target="#logoutModal">
+          <i class="bi bi-box-arrow-right"></i>
+          <span class="nav-text">Logout</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>
+<!-- Logout Confirmation Modal -->
+<div class="modal fade"
+     id="logoutModal"
+     tabindex="-1"
+     aria-labelledby="logoutModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title"
+                    id="logoutModalLabel">
+
+                    Confirm Logout
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                Are you sure you want to log out?
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        onclick="document.getElementById('logoutForm').submit();">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Sidebar Overlay for Mobile (closes sidebar when clicked) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>

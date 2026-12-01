@@ -1,0 +1,194 @@
+{% extends 'dashboard/dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Edit Blog: {{ blog.title }} - Blogging Site{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'dashboard:dashboard_home' %}">Dashboard</a></li>
+<li class="breadcrumb-item"><a href="{% url 'dashboard:my_blogs' %}">My Blogs</a></li>
+<li class="breadcrumb-item active">Edit Blog</li>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <!-- Page Header -->
+      <div class="mb-4">
+        <h1 class="page-title playfir-heading1">
+          <i class="bi bi-pencil-square"></i>
+          Edit Blog
+        </h1>
+        <p class="text-muted">Update your blog post</p>
+      </div>
+      
+      <!-- Blog Edit Form -->
+      <div class="blog-form-container">
+        <form method="POST" enctype="multipart/form-data" id="editBlogForm" class="blog-form">
+          {% csrf_token %}
+          
+          <!-- Status Info Badge -->
+          <div class="alert alert-info mb-4">
+            <i class="bi bi-info-circle"></i>
+            Current Status: <strong>{{ blog.get_status_display }}</strong>
+            {% if blog.status == 'rejected' %}
+              <div class="mt-2">
+                <strong>Rejection Reason:</strong>
+                <p class="mb-0">{{ blog.rejection_reason }}</p>
+              </div>
+            {% endif %}
+          </div>
+          
+          <!-- Title Field -->
+          <div class="form-group mb-4">
+            <label for="{{ form.title.id_for_label }}" class="form-label fw-bold">
+              {{ form.title.label }}
+            </label>
+            {{ form.title }}
+            {% if form.title.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.title.errors %}
+                  {{ error }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          
+          <!-- Featured Image Field -->
+          <div class="form-group mb-4">
+            <label for="{{ form.featured_image.id_for_label }}" class="form-label fw-bold">
+              {{ form.featured_image.label }}
+            </label>
+            
+            <!-- Current Image Preview -->
+            {% if blog.featured_image %}
+              <div class="current-image-preview mb-3">
+                <p class="small text-muted">Current Image:</p>
+                <img src="{{ blog.featured_image.url }}" alt="{{ blog.title }}" class="img-thumbnail" style="max-width: 100%; max-height: 250px;">
+              </div>
+            {% endif %}
+            
+            <div class="image-upload-area">
+              {{ form.featured_image }}
+              <div class="upload-placeholder">
+                <i class="bi bi-cloud-upload"></i>
+                <p>Drag and drop a new image here or click to browse</p>
+                <small>PNG, JPG, GIF (Max 5MB)</small>
+              </div>
+            </div>
+            <div id="imagePreview" class="mt-3" style="display: none;">
+              <p class="small text-muted">New Image Preview:</p>
+              <img id="previewImg" src="" alt="Preview" class="img-thumbnail" style="max-width: 100%; max-height: 250px;">
+            </div>
+            {% if form.featured_image.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.featured_image.errors %}
+                  {{ error }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          
+          <!-- Category Field -->
+          <div class="form-group mb-4">
+            <label for="{{ form.category.id_for_label }}" class="form-label fw-bold">
+              {{ form.category.label }}
+            </label>
+            {{ form.category }}
+            {% if form.category.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.category.errors %}
+                  {{ error }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          
+          <!-- Tags Field -->
+          <div class="form-group mb-4">
+            <label for="{{ form.tags.id_for_label }}" class="form-label fw-bold">
+              {{ form.tags.label }}
+            </label>
+            {{ form.tags }}
+            {% if form.tags.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.tags.errors %}
+                  {{ error }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          
+          <!-- Blog Content Editor -->
+          <div class="form-group mb-4">
+            <label for="{{ form.content.id_for_label }}" class="form-label fw-bold">
+              {{ form.content.label }}
+            </label>
+            {{ form.content }}
+            {% if form.content.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.content.errors %}
+                  {{ error }}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          
+          <!-- Form Actions -->
+          <div class="form-actions sticky-bottom bg-white py-3 mt-4 border-top">
+            <div class="d-flex gap-2 justify-content-between">
+              <a href="{% url 'dashboard:my_blogs' %}?blog_id={{ blog.id }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Cancel
+              </a>
+              <div class="d-flex gap-2">
+                {% if blog.status == 'draft' %}
+                  <button type="submit" name="save_draft" class="btn btn-outline-primary">
+                    <i class="bi bi-cloud-arrow-down"></i>
+                    Save Draft
+                  </button>
+                  <button type="submit" name="publish" class="btn btn-primary">
+                    <i class="bi bi-cloud-check"></i>
+                    Submit for Approval
+                  </button>
+                {% else %}
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i>
+                    Update Blog
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Image preview functionality for edit page
+document.addEventListener('DOMContentLoaded', function() {
+  const fileInput = document.querySelector('input[type="file"]');
+  const imagePreview = document.getElementById('imagePreview');
+  const previewImg = document.getElementById('previewImg');
+  
+  if (fileInput) {
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          previewImg.src = event.target.result;
+          imagePreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

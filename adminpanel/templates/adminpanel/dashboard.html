@@ -1,0 +1,140 @@
+{% extends 'adminpanel/admin_base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block header_title %}Dashboard Overview{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active">Overview</li>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-5">
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-primary">
+      <div class="stat-icon">
+        <i class="bi bi-file-earmark-text"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Total Blogs</h6>
+        <div class="stat-value">{{ total_blogs }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-warning">
+      <div class="stat-icon">
+        <i class="bi bi-hourglass-split"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Pending Blogs</h6>
+        <div class="stat-value">{{ pending_blogs }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-success">
+      <div class="stat-icon">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Approved Blogs</h6>
+        <div class="stat-value">{{ approved_blogs }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-danger">
+      <div class="stat-icon">
+        <i class="bi bi-x-circle-fill"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Rejected Blogs</h6>
+        <div class="stat-value">{{ rejected_blogs }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-secondary">
+      <div class="stat-icon">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Total Users</h6>
+        <div class="stat-value">{{ total_users }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-info">
+      <div class="stat-icon">
+        <i class="bi bi-chat-left-text"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Feedback Messages</h6>
+        <div class="stat-value">{{ total_feedback }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-muted">
+      <div class="stat-icon">
+        <i class="bi bi-envelope-open"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Contact Submissions</h6>
+        <div class="stat-value">{{ total_contacts }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4">
+    <div class="stat-card stat-card-secondary">
+      <div class="stat-icon">
+        <i class="bi bi-people-fill"></i>
+      </div>
+      <div>
+        <h6 class="stat-label">Pending comments</h6>
+        <div class="stat-value">{{ pending_comments }}</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Quick Links</h5>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="{% url 'adminpanel:pending_blogs' %}" class="quick-link-btn btn btn-outline-primary w-100">
+              <i class="bi bi-hourglass-split me-2"></i> Pending Blogs
+            </a>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="{% url 'adminpanel:approved_blogs' %}" class="quick-link-btn btn btn-outline-success w-100">
+              <i class="bi bi-check-circle-fill me-2"></i> Approved Blogs
+            </a>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="{% url 'adminpanel:feedback_list' %}" class="quick-link-btn btn btn-outline-warning w-100">
+              <i class="bi bi-chat-left-text me-2"></i> Feedback
+            </a>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <a href="{% url 'adminpanel:contact_messages' %}" class="quick-link-btn btn btn-outline-secondary w-100">
+              <i class="bi bi-envelope-open me-2"></i> Contact Messages
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

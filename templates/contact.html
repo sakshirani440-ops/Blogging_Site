@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - blogging site{% endblock %}
+
+{% block content %}
+<section class="page-section py-5">
+    <div class="container contact-us">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <h1 class="fw-bold mb-3 playfair-heading">Contact Us</h1>
+                        <p class="text-muted mb-4 fw-normal fs-5">Have a question or suggestion? Send us a message and we'll get back to you shortly.</p>
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="POST" action="{% url 'accounts:contact' %}">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fs-5">Name</label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors }}</div>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fs-5">Email</label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors }}</div>{% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fs-5">Subject</label>
+                                    {{ form.subject }}
+                                    {% if form.subject.errors %}<div class="text-danger small">{{ form.subject.errors }}</div>{% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fs-5">Message</label>
+                                    {{ form.message }}
+                                    {% if form.message.errors %}<div class="text-danger small">{{ form.message.errors }}</div>{% endif %}
+                                </div>
+                                <div class="col-12 text-end mt-3">
+                                    <button type="submit" class="btn btn-primary">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

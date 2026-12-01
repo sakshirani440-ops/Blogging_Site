@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - blogging site{% endblock %}
+
+{% block content %}
+<section class="hero-section py-5">
+  <div class="container">
+    <!-- <div class="row justify-content-center align-items-center gy-5"> -->
+      <!-- <div class="col-lg-6"> -->
+        <div class="hero-text text-center mx-auto">
+          <span class="eyebrow text-warning text-uppercase fw-semibold mb-3 d-inline-block">Fresh approved writing</span>
+          <h1 class="main-heading display-2 fw-bold mt-3 playfair-heading">Create, discover, and enjoy <i class="playfair-heading beauty">beautiful</i> blog stories.</h1>
+          <hr>
+          <p class="lead text-muted mb-4 mt-4 text-dark fw-normal para">Browse the latest approved blogs from our creative community. Designed to be clean, readable, and friendly for every visitor.</p>
+          <div class="d-flex justify-content-center flex-wrap gap-3 mt-5">
+            <a class="btn btn-warning btn-lg" href="{% url 'accounts:blogs' %}">Explore Blogs</a>
+            <a class="btn btn-outline-light btn-lg" href="{% url 'accounts:contact' %}">Contact Us</a>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-lg-6">
+        <div class="hero-card shadow-lg rounded-4 p-5 d-flex align-items-center justify-content-center">
+          <div>
+            <h3 class="fw-bold mb-3">Start reading, writing, and sharing.</h3>
+            <p class="text-muted mb-0">Explore approved posts that are easy to browse and enjoyable to read.</p>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+<!-- <section class="trending-section py-5">
+
+    <div class="container">
+
+        <div class="mb-4">
+            <h2 class="fw-bold">
+                🔥 Trending Blogs
+            </h2>
+
+            <p class="text-muted">
+                Most viewed blogs on our platform
+            </p>
+        </div>
+
+        <div class="trending-scroll">
+
+            {% for blog in trending_blogs %}
+
+            <div class="trending-card card shadow-sm">
+
+                {% if blog.featured_image %}
+                    <img src="{{ blog.featured_image.url }}"
+                         class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <span class="badge bg-warning text-dark">
+                        {{ blog.category }}
+                    </span>
+
+                    <h5 class="mt-2">
+                        {{ blog.title }}
+                    </h5>
+
+                    <p class="text-muted">
+                        {{ blog.content|truncatechars:80 }}
+                    </p>
+
+                    <div class="d-flex justify-content-between">
+
+                        <small>
+                            👁 {{ blog.views }}
+                        </small>
+
+                        <a href="{% url 'accounts:blog_detail' slug=blog.slug %}">
+                            Read More
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section> -->
+<section class="trending-section py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+      <div class="second-part text-center mx-auto">
+        <p class="text-warning text-uppercase fw-semibold mb-1 mt-5 eyebrow-top">Trending blogs</p>
+        <h1 class="fw-bold mb-0 playfair-heading sub-heading">Top 10 <i class="playfair-heading">most viewed</i> blogs on our platform</h1>
+        <p class="lead text-muted text-dark mt-2 fw-normal">Discover the most popular blog posts from our community.</p>
+
+      </div>
+    </div>
+
+    <div class="trending-scroll">
+      <div class="row g-1">
+    
+        {% for blog in trending_blogs %}
+        <div class="col-md-6 col-xl-4">
+          <article class="card blog-card h-100 border-0 shadow-sm overflow-hidden mt-3">
+            {% if blog.featured_image %}
+            <img src="{{ blog.featured_image.url }}" class="card-img-top" alt="{{ blog.title }}">
+            {% else %}
+            <img src="{% static 'images/default_blog.jpg' %}" class="card-img-top" alt="{{ blog.title }}">
+            {% endif %}
+
+            <div class="card-body">
+              <span class="badge bg-warning text-dark mb-3">{{ blog.category }}</span>
+              <h3 class="card-title">
+                {{ blog.title }}
+              </h3>
+              <p class="card-text text-muted mb-4">
+                {{ blog.content|truncatechars:80 }}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center mb-3 text-muted large">
+                <span>By {{ blog.author.username }}</span>
+                <span>{{ blog.created_at|date:"M d, Y" }}</span>
+              </div>
+            <form method="POST" action="{% url 'dashboard:like_blog' slug=blog.slug %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <div class="d-flex justify-content-between align-items-center mt-5">
+                <a href="{% url 'accounts:blog_detail' slug=blog.slug %}" class="btn btn-sm btn-outline-primary">Read More</a>
+                <div class="d-flex gap-3 align-items-center">
+                  <div class="text-muted d-flex align-items-center gap-1">
+                    <i class="bi bi-heart-fill text-danger me-1"></i>
+                    <span>{{ blog.like_count }}</span>
+                  </div>
+                  <div class="text-muted d-flex align-items-center gap-1">
+                    <i class="bi bi-chat-left-text-fill text-primary me-1"></i>
+                    <span>{{ blog.comment_count }}</span>
+                  </div>
+                </div>
+              </div>
+            </form>
+            </div>
+          </article>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <p class="text-center">
+          No approved blogs available yet. Check back soon for fresh content!
+          </p>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="blogs-preview py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+      <div class="second-part text-center mx-auto">
+        <p class="text-warning text-uppercase fw-semibold mb-1 mt-4 eyebrow-top">Approved blogs</p>
+        <h1 class="fw-bold mb-0 playfair-heading sub-heading">Read the newest stories <i class="playfair-heading">without login</i></h1>
+        <p class="lead text-muted text-dark mt-2 fw-normal">Dive into hand-picked, quality content from our community of talented writers.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+        {% for blog in blogs %}
+        <div class="col-md-6 col-xl-4">
+          <article class="card blog-card h-100 border-0 shadow-sm overflow-hidden mt-3">
+            {% if blog.featured_image %}
+            <img src="{{ blog.featured_image.url }}" class="card-img-top" alt="{{ blog.title }}">
+            {% else %}
+            <img src="{% static 'images/default_blog.jpg' %}" class="card-img-top" alt="{{ blog.title }}">
+            {% endif %}
+
+            <div class="card-body">
+              <span class="badge bg-warning text-dark mb-3">{{ blog.category }}</span>
+              <h3 class="card-title">
+                {{ blog.title }}
+              </h3>
+              <p class="card-text text-muted mb-4">
+                {{ blog.content|truncatechars:150 }}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center mb-3 text-muted large">
+                <span>By {{ blog.author.username }}</span>
+                <span>{{ blog.created_at|date:"M d, Y" }}</span>
+              </div>
+            <form method="POST" action="{% url 'dashboard:like_blog' slug=blog.slug %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <div class="d-flex justify-content-between align-items-center mt-5">
+                <a href="{% url 'accounts:blog_detail' slug=blog.slug %}" class="btn btn-sm btn-outline-primary">Read More</a>
+                <div class="d-flex gap-3 align-items-center">
+                  <div class="text-muted d-flex align-items-center gap-1">
+                    <i class="bi bi-heart-fill text-danger me-1"></i>
+                    <span>{{ blog.like_count }}</span>
+                  </div>
+                  <div class="text-muted d-flex align-items-center gap-1">
+                    <i class="bi bi-chat-left-text-fill text-primary me-1"></i>
+                    <span>{{ blog.comment_count }}</span>
+                  </div>
+                </div>
+              </div>
+            </form>
+            </div>
+          </article>
+      </div>
+        {% empty %}
+        <div class="col-12">
+          <p class="text-center">
+          No approved blogs available yet. Check back soon for fresh content!
+          </p>
+        </div>
+        {% endfor %}
+    </div>
+
+      <div class="text-center mx-auto mt-5">
+        <a class="btn btn-outline-dark" href="{% url 'accounts:blogs' %}">View all blogs</a>
+      </div>
+    <div class="text-center mt-5">
+      <p class="footer-note mb-2">Approved blogs are visible for everyone. Login is only for bloggers and admins.</p>
+      <a class="btn btn-outline-secondary btn-sm" href="#loginModal" data-bs-toggle="modal">Blogger / Admin Login</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

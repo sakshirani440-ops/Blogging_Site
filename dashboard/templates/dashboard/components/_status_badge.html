@@ -1,0 +1,13 @@
+<!-- Status Badge Component -->
+<!-- Reusable badge showing blog approval status -->
+<span class="badge badge-status badge-{{ status|lower }}" title="{{ status }}">
+  {% if status == 'Pending' %}
+    <i class="bi bi-hourglass-split"></i> {{ status }}
+  {% elif status == 'Approved' %}
+    <i class="bi bi-check-circle-fill"></i> {{ status }}
+  {% elif status == 'Rejected' %}
+    <i class="bi bi-x-circle-fill"></i> {{ status }}
+  {% else %}
+    <i class="bi bi-file-text"></i> {{ status }}
+  {% endif %}
+</span>

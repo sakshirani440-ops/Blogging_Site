@@ -1,0 +1,81 @@
+{% extends 'adminpanel/admin_base.html' %}
+
+{% block title %}Admin Profile{% endblock %}
+
+{% block header_title %}Admin Profile{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'adminpanel:dashboard' %}">Overview</a></li>
+<li class="breadcrumb-item active">Profile</li>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-xl-4">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+        <div class="avatar-placeholder mb-3">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <h5>{{ request.user.get_full_name|default:request.user.username }}</h5>
+        <p class="text-muted mb-3">{{ request.user.email }}</p>
+        <div class="d-grid gap-2">
+          <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-outline-primary">Back to Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-4">Update Profile</h5>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ profile_form.non_field_errors }}
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">First Name</label>
+              {{ profile_form.first_name }}
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label">Last Name</label>
+              {{ profile_form.last_name }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Email</label>
+              {{ profile_form.email }}
+            </div>
+          </div>
+          <div class="mt-4">
+            <button type="submit" name="update_profile" class="btn btn-primary">Save Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-4">Change Password</h5>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ password_form.non_field_errors }}
+          <div class="mb-3">
+            <label class="form-label">Current Password</label>
+            {{ password_form.old_password }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New Password</label>
+            {{ password_form.new_password1 }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm New Password</label>
+            {{ password_form.new_password2 }}
+          </div>
+          <button type="submit" name="change_password" class="btn btn-warning">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

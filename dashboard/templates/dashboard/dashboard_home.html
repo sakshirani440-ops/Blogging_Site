@@ -1,0 +1,170 @@
+{% extends 'dashboard/dashboard_base.html' %}
+
+{% block title %}Dashboard - Blogging Site{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active">Home</li>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+  <!-- Page Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="page-title playfair-heading1">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+      </h1>
+      <p class="text-muted">Welcome back, {{ user.first_name|default:user.username }}! Here's your blogging overview.</p>
+    </div>
+  </div>
+  
+  <!-- Statistics Cards Row -->
+  <div class="row g-4 mb-5">
+    <!-- Total Blogs Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card stat-card-primary">
+        <div class="stat-icon">
+          <i class="bi bi-file-earmark-text"></i>
+        </div>
+        <div class="stat-content">
+          <h6 class="stat-label">Total Blogs</h6>
+          <div class="stat-value">{{ total_blogs }}</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Approved Blogs Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card stat-card-success">
+        <div class="stat-icon">
+          <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <div class="stat-content">
+          <h6 class="stat-label">Approved</h6>
+          <div class="stat-value">{{ approved_blogs }}</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Pending Blogs Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card stat-card-warning">
+        <div class="stat-icon">
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+        <div class="stat-content">
+          <h6 class="stat-label">Pending</h6>
+          <div class="stat-value">{{ pending_blogs }}</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Rejected Blogs Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card stat-card-danger">
+        <div class="stat-icon">
+          <i class="bi bi-x-circle-fill"></i>
+        </div>
+        <div class="stat-content">
+          <h6 class="stat-label">Rejected</h6>
+          <div class="stat-value">{{ rejected_blogs }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Engagement Metrics Row -->
+  <div class="row g-4 mb-5">
+    <!-- Total Views Card -->
+    <div class="col-12 col-lg-6">
+      <div class="engagement-card">
+        <div class="engagement-header">
+          <h5 class="engagement-title">
+            <i class="bi bi-eye"></i>
+            Total Views
+          </h5>
+        </div>
+        <div class="engagement-body">
+          <div class="engagement-value">{{ total_views }}</div>
+          <p class="engagement-subtitle">Across all your approved blogs</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Total Likes Card -->
+    <div class="col-12 col-lg-6">
+      <div class="engagement-card">
+        <div class="engagement-header">
+          <h5 class="engagement-title">
+            <i class="bi bi-heart-fill"></i>
+            Total Likes
+          </h5>
+        </div>
+        <div class="engagement-body">
+          <div class="engagement-value">{{ total_likes }}</div>
+          <p class="engagement-subtitle">From your readers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick Actions Section -->
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="quick-actions-section">
+        <h5 class="section-title">
+          <i class="bi bi-lightning-fill"></i>
+          Quick Actions
+        </h5>
+        <div class="actions-grid">
+          <a href="{% url 'dashboard:create_blog' %}" class="action-btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            <span>Create New Blog</span>
+          </a>
+          <a href="{% url 'dashboard:my_blogs' %}" class="action-btn btn-info">
+            <i class="bi bi-eye"></i>
+            <span>View All Blogs</span>
+          </a>
+          <a href="{% url 'dashboard:blog_status' %}" class="action-btn btn-warning">
+            <i class="bi bi-check-circle"></i>
+            <span>Check Status</span>
+          </a>
+          <a href="{% url 'accounts:home' %}" class="action-btn btn-secondary">
+            <i class="bi bi-globe"></i>
+            <span>Visit Website</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Additional Info/Help Section -->
+<div class="container-fluid px-4 py-5 bg-light-subtle mt-5">
+  <div class="row g-4">
+    <div class="col-12 col-md-6">
+      <div class="info-box">
+        <h6 class="info-title">
+          <i class="bi bi-lightbulb"></i>
+          Pro Tip
+        </h6>
+        <p class="info-text">
+          Write engaging blog titles and include relevant tags to help your content reach more readers!
+        </p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6">
+      <div class="info-box">
+        <h6 class="info-title">
+          <i class="bi bi-info-circle"></i>
+          Need Help?
+        </h6>
+        <p class="info-text">
+          Check out our guidelines or contact support if you have any questions about the platform.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

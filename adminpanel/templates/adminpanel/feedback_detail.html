@@ -1,0 +1,25 @@
+{% extends 'adminpanel/admin_base.html' %}
+
+{% block title %}Feedback Detail{% endblock %}
+
+{% block header_title %}Feedback Detail{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'adminpanel:feedback_list' %}">Feedback</a></li>
+<li class="breadcrumb-item active">Detail</li>
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">{{ feedback.name }}</h5>
+    <p class="text-muted mb-4">Submitted on {{ feedback.submitted_at|date:'F d, Y H:i' }}</p>
+    <p><strong>Email:</strong> {{ feedback.email }}</p>
+    <div class="mt-4">
+      <h6>Message</h6>
+      <p>{{ feedback.message|linebreaks }}</p>
+    </div>
+    <a href="{% url 'adminpanel:feedback_list' %}" class="btn btn-outline-secondary">Back to Feedback</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}blogging site{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg py-3 navbar-dark shadow-sm fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-uppercase" href="{% url 'accounts:home' %}">blogging site</a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavbar" aria-controls="mobileNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="d-none d-lg-flex ms-auto align-items-center">
+          <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %} href="{% url 'accounts:home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if request.resolver_match.url_name == 'blogs' %}active{% endif %}" {% if request.resolver_match.url_name == 'blogs' %}aria-current="page"{% endif %} href="{% url 'accounts:blogs' %}">Blogs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %} href="{% url 'accounts:contact' %}">Contact Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {% if request.resolver_match.url_name == 'feedback' %}active{% endif %}" {% if request.resolver_match.url_name == 'feedback' %}aria-current="page"{% endif %} href="{% url 'accounts:feedback' %}">Feedback</a>
+            </li>
+          </ul>
+          <div class="ms-3">
+            <a class="btn btn-outline-warning btn-sm px-4 shadow-sm me-2" href="#registerModal" data-bs-toggle="modal">Register</a>
+            <a class="btn btn-outline-warning btn-sm px-4 shadow-sm" href="#loginModal" data-bs-toggle="modal">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNavbar" aria-labelledby="mobileNavbarLabel">
+      <div class="offcanvas-header bg-dark text-light">
+        <h5 class="offcanvas-title" id="mobileNavbarLabel">Menu</h5>
+        <button type="button" class="btn-close btn-close-white text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %} href="{% url 'accounts:home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'blogs' %}aria-current="page"{% endif %} href="{% url 'accounts:blogs' %}">Blogs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %} href="{% url 'accounts:contact' %}">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" {% if request.resolver_match.url_name == 'feedback' %}aria-current="page"{% endif %} href="{% url 'accounts:feedback' %}">Feedback</a>
+          </li>
+        </ul>
+        <div class="mt-3 d-flex flex-column gap-2">
+          <a class="btn btn-warning w-100" href="#registerModal" data-bs-toggle="modal" data-bs-dismiss="offcanvas">Register</a>
+          <a class="btn btn-warning w-100" href="#loginModal" data-bs-toggle="modal" data-bs-dismiss="offcanvas">Login</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade register-modal" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title register-title" id="registerModalLabel playfair-heading">Create your account</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body pt-0">
+            <p class="text-muted mb-2 mt-2">Create your blogger account to publish and manage your posts.</p>
+            <form method="POST" action="{% url 'accounts:register' %}">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" placeholder="Your name" name="username"/>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input type="email" class="form-control" placeholder="you@example.com" name="email"/>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Create a password" name="password1"/>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" placeholder="Confirm password" name="password2"/>
+              </div>
+              <button type="submit" class="btn btn-warning w-100 register-btn signup">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade login-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title login-title" id="loginModalLabel playfair-heading">Blogger / Admin Login</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body pt-0">
+            <p class="text-muted mb-4">Login here to manage approved blogs and publish new posts.</p>
+            <form method="POST" action="{% url 'accounts:login' %}">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label class="form-label">Username or email</label>
+                <input type="text" class="form-control" placeholder="Username or email" name="username" required autocomplete="username" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Enter password" name="password" required autocomplete="current-password" />
+              </div>
+              <div class="text-end mb-3">
+                <a href="#" class="small text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" data-bs-dismiss="modal">Forgot password?</a>
+              </div>
+              <button type="submit" class="btn btn-warning w-100 signup">Sign in</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade forgot-password-modal" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title pt-2" id="forgotPasswordModalLabel">Reset password</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body pt-0">
+            <p class="text-muted mb-2 mt-2">Enter your email and we'll send a password reset link.</p>
+            <form method="POST" action="{% url 'accounts:password_reset' %}">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input type="email" class="form-control" placeholder="you@example.com" name="email" required />
+              </div>  
+              <button type="submit" class="btn btn-warning w-100 reset-btn ">Send reset link</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <main class="flex-grow-1">{% block content %}{% endblock %}</main>
+
+    <footer class="footer bg-dark text-light pt-5 pb-4 mt-auto">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-md-5">
+            <h5 class="text-uppercase fw-bold playfair-heading">blogging site</h5>
+            <p class="text-muted footer-text">A welcoming home for stories, ideas, and modern writing. Approved blogs are visible to every visitor without sign-in.</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h6 class="text-uppercase fw-semibold text-white playfair-heading">Quick links</h6>
+            <ul class="list-unstyled footer-links">
+              <li><a href="{% url 'accounts:home' %}">Home</a></li>
+              <li><a href="{% url 'accounts:blogs' %}">Blogs</a></li>
+              <li><a href="{% url 'accounts:contact' %}">Contact Us</a></li>
+              <li><a href="{% url 'accounts:feedback' %}">Feedback</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h6 class="text-uppercase fw-semibold text-white playfair-heading">Stay connected</h6>
+            <p class="text-muted mb-2 footer-text">Follow simple updates and enjoy a clean reading experience.</p>
+            <div class="d-flex gap-3">
+              <a class="social-link" href="#">Twitter</a>
+              <a class="social-link" href="#">LinkedIn</a>
+              <a class="social-link" href="#">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <hr>
+        <div class="text-center text-muted small mt-4 footer-text">© <span id="footerYear"></span> blogging site. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="{% static 'js/scripts.js' %}"></script>
+  </body>
+</html>
